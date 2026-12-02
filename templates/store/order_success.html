@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Order #{{ order.id }} Confirmed — Glow &amp; Green{% endblock %}
+
+{% block content %}
+<div class="authform box success">
+    <div class="check">&#10003;</div>
+    <h1>Thank you, {{ order.full_name }}!</h1>
+    <p>
+        Your order <strong>#{{ order.id }}</strong> has been received and is currently
+        <span class="badge">{{ order.get_status_display }}</span>.
+    </p>
+
+    <div class="summary">
+        <h4>Items Ordered:</h4>
+        {% for item in order.items.all %}
+        <div class="sumrow">
+            <div class="grow">{{ item.quantity }}x {{ item.product.name }}</div>
+            <span>${{ item.subtotal }}</span>
+        </div>
+        {% endfor %}
+        <hr>
+        <div class="sumrow total">
+            <div class="grow">Total Paid / Due</div>
+            <b>${{ order.total_cost }}</b>
+        </div>
+    </div>
+
+    <a href="{% url 'store:product_list' %}" class="btn">Continue Shopping</a>
+</div>
+{% endblock %}

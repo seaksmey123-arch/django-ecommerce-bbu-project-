@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Your Shopping Cart — Glow &amp; Green{% endblock %}
+
+{% block content %}
+<h1>YOUR SHOPPING CART</h1>
+
+{% if cart|length > 0 %}
+<div class="tw">
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Name</th>
+                <th>Unit Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart %}
+            {% with product=item.product %}
+            <tr>
+                <td>
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ product.get_absolute_url }}">{{ product.name }}</a><br>
+                    <small>{{ product.category.name }}</small>
+                </td>
+                <td>${{ item.price }}</td>
+                <td>
+                    <form action="{% url 'store:cart_add' product.id %}" method="post" class="qty">
+                        {% csrf_token %}
+                        <input type="hidden" name="override" value="True">
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1"
+                        max="{{ product.stock }}">
+                        <button type="submit" class="ghost">Update</button>
+                    </form>
+                </td>
+                <td>${{ item.total_price }}</td>
+                <td>
+                    <form action="{% url 'store:cart_remove' product.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="ghost" aria-label="Remove">&times;</button>
+                    </form>
+                </td>
+            </tr>
+            {% endwith %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="tot">Grand Total: ${{ cart.get_total_price }}</div>
+<div class="row end">
+    <a href="{% url 'store:product_list' %}" class="btn ghost">&larr; Continue Shopping</a>
+    <a href="{% url 'store:checkout' %}" class="btn">Proceed to Checkout &rarr;</a>
+</div>
+{% else %}
+<div class="empty">
+    <i>🛒</i>
+    <h3>Your cart is empty</h3>
+    <p>Your shopping cart is currently empty.</p>
+    <a href="{% url 'store:product_list' %}" class="btn">Browse Products</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,60 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{% block title %}Glow &amp; Green – Skincare Store{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Sticky Navigation -->
+    <nav>
+        <a href="{% url 'store:product_list' %}" class="logo">
+            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26C6 12 14 5 27 5c0 13-7 21-19 21z" fill="#83A982"/><path d="M6 26C12 18 17 14 22 11" stroke="#fff" stroke-width="2" fill="none"/></svg>
+            Glow &amp; Green
+        </a>
+
+        <div class="links">
+            <a href="{% url 'store:product_list' %}">Home</a>
+            <a href="{% url 'store:product_list' %}?view=all">All Products</a>
+            <a href="{% url 'store:checkout' %}">Checkout</a>
+        </div>
+
+        <div class="right">
+            <!-- Search Bar -->
+            <form action="{% url 'store:product_list' %}" method="get" class="searchbar">
+                <input type="text" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search products..." aria-label="Search">
+            </form>
+
+            <!-- Cart Badge -->
+            <a href="{% url 'store:cart_detail' %}" class="cartbtn" aria-label="Cart">
+                🛒 <span id="cnt">{% if cart %}{{ cart|length }}{% else %}0{% endif %}</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% if messages %}
+    <div class="msgs">
+        {% for message in messages %}
+        <div class="msg {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="cols">
+            <div><div class="logo">🌿 Glow Green</div><p>Simple, gentle skincare for your daily routine.</p></div>
+            <div><h4>About Us</h4><p>Our Story</p><p>Brands</p><p>Journal</p></div>
+            <div><h4>Customer Support</h4><p>Shipping Returns</p><p>FAQ</p><p>Track Order</p></div>
+            <div><h4>Contact</h4><p>glowskin cambodia@gmail.com</p><p>+855 99 681 195</p><p>Siem Reap, Cambodia</p><p>Instagram : glowskin with us <br>Facebook : glowskin with us <br> TikTok : glowskin with us </p></div>
+        </div>
+        <div class="c">Buy now make your skin better Thank you for supporting us</div>
+    </footer>
+</body>
+</html>

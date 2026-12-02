@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} — Glow &amp; Green{% endblock %}
+
+{% block content %}
+<a href="{{ product.category.get_absolute_url }}" class="backlink">&larr; Back to {{ product.category.name }}</a>
+
+<div class="det">
+    <div>
+        <div class="main">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+            <div class="noimg big">No Image Available</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div>
+        <h1>{{ product.name }}</h1>
+        <p><b>{{ product.category.name }}</b></p>
+
+        <div class="price">${{ product.price }}</div>
+        {% if product.is_in_stock %}
+        <p class="st">In Stock: {{ product.stock }} left</p>
+        {% else %}
+        <p class="st out">Out of Stock</p>
+        {% endif %}
+
+        <div class="desc">{{ product.description|linebreaks }}</div>
+
+        <hr>
+
+        {% if product.is_in_stock %}
+        <form action="{% url 'store:cart_add' product.id %}" method="post" class="qty">
+            {% csrf_token %}
+            <label for="quantity">Qty:</label>
+            <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{ product.stock }}">
+            <button type="submit">+ Add to Cart</button>
+        </form>
+        {% else %}
+        <button disabled>Currently Unavailable</button>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

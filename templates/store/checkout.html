@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout — Glow &amp; Green{% endblock %}
+
+{% block content %}
+<h1>CHECKOUT</h1>
+<div class="two">
+    <!-- Left Column: Shipping Form -->
+    <div class="box">
+        <h3>Shipping &amp; Contact Details</h3>
+        <form method="post" class="checkout-form">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="field">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <p class="st out">{{ field.errors|striptags }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="full">Place Order Now</button>
+        </form>
+    </div>
+
+    <!-- Right Column: Order Summary -->
+    <div class="box">
+        <h3>Order Summary</h3>
+        {% for item in cart %}
+        <div class="sumrow">
+            {% if item.product.image %}
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+            {% endif %}
+            <div class="grow">{{ item.product.name }}<br><small>{{ item.quantity }}x</small></div>
+            <b>${{ item.total_price }}</b>
+        </div>
+        {% endfor %}
+        <hr>
+        <p>Shipping: Free ($0.00)</p>
+        <div class="tot left">Total: ${{ cart.get_total_price }}</div>
+    </div>
+</div>
+{% endblock %}

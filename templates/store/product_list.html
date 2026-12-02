@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{% if category %}{{ category.name }}{% else %}All Products{% endif %} — Glow &amp; Green{% endblock %}
+
+{% block content %}
+{% if not category and not query %}
+<!-- Hero (home view only) -->
+<div class="hero">
+    <div>
+        <h1>Your Skin, Your Natural Glow</h1>
+        <p>Discover your skincare essentials. Find the perfect products for your daily skincare routine.</p>
+        <div class="row">
+            <a href="{% url 'store:product_list' %}?view=all" class="btn">Browse All Products</a>
+        </div>
+    </div>
+    <div style="display:flex; gap:16px; width:100%; margin-top:20px;">
+    <img src="/media/axisy.webp" alt="Pic 1"
+         style="flex:1; min-width:0; width:0; height:300px; object-fit:cover; border-radius:20px;">
+    <img src="/media/skin1004 pic1.webp" alt="Pic 2"
+         style="flex:1; min-width:0; width:0; height:300px; object-fit:cover; border-radius:20px;">
+    <img src="/media/skin foam.webp" alt="Pic 3"
+         style="flex:1; min-width:0; width:0; height:300px; object-fit:cover; border-radius:20px;">
+</div>
+</div>
+
+
+<h2 class="gg-bottom">Glow Skin</h2>
+
+<div class="ben">
+    <div><i>📦</i><h4>Authentic Brand Selection</h4><p>Explore carefully chosen skincare brands.</p></div>
+    <div><i>🌿</i><h4>Carefully Selected Skincare</h4><p>Discover skincare products for your daily routine.</p></div>
+    <div><i>🛍️</i><h4>Easy Shopping Experience</h4><p>Simple and convenient online shopping.</p></div>
+</div>
+{% endif %}
+
+<div class="layout" id="products">
+    <!-- Category Sidebar -->
+    <aside class="side">
+        <h4>Categories</h4>
+        <a href="{% url 'store:product_list' %}?view=all" class="{% if not category %}on{% endif %}">All Products</a>
+        {% for c in categories %}
+        <a href="{{ c.get_absolute_url }}" class="{% if category.slug == c.slug %}on{% endif %}">{{ c.name }}</a>
+        {% endfor %}
+    </aside>
+
+    <!-- Product Grid -->
+    <section>
+        <div class="sechead">
+            <h1>
+                {% if category %}{{ category.name }}{% elif query %}Results for "{{ query }}"{% else %}Featured Products{% endif %}
+            </h1>
+            <span class="note">{{ products.count }} items</span>
+        </div>
+
+        <div class="grid">
+            {% for product in products %}
+            <div class="card">
+                <a href="{{ product.get_absolute_url }}" class="im">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                    {% else %}
+                    <div class="noimg">No Image</div>
+                    {% endif %}
+                </a>
+                <small>{{ product.category.name }}</small>
+                <h4>{{ product.name }}</h4>
+                <b>${{ product.price }}</b>
+                {% if product.is_in_stock %}
+                <span class="st">In Stock</span>
+                {% else %}
+                <span class="st out">Out of Stock</span>
+                {% endif %}
+                <div class="row">
+                    {% if product.is_in_stock %}
+                    <a href="{{ product.get_absolute_url }}" class="btn ghost">View Item</a>
+                    <form action="{% url 'store:cart_add' product.id %}" method="post" class="quickadd">
+                        {% csrf_token %}
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit">Add to Cart</button>
+                    </form>
+                    {% else %}
+                    <span class="btn soldout">Sold Out</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty">
+                <i>🔍</i>
+                <h3>No products found</h3>
+                <p>No products found matching your criteria.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const hero = document.querySelector('.hero');
+    const ben = document.querySelector('.ben');
+    const products = document.getElementById('products');
+
+    if (hero) {
+        if (params.get('view') === 'all') {
+            hero.style.display = 'none';
+            if (ben) ben.style.display = 'none';
+        } else {
+            products.style.display = 'none';
+        }
+    }
+</script>
+{% endblock %}
