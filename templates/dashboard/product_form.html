@@ -1,0 +1,10 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+<h1>{% if product %}Edit{% else %}Add{% endif %} product</h1>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn">Save product</button>
+  <a href="{% url 'dashboard:product_list' %}">Cancel</a>
+</form>
+{% endblock %}

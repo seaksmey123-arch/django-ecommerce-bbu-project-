@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+<h1>Categories <a class="btn" href="{% url 'dashboard:category_add' %}">Add category</a></h1>
+<table>
+  <tr><th>Name</th><th>Slug</th><th>Products</th><th></th></tr>
+  {% for c in categories %}
+  <tr>
+    <td>{{ c.name }}</td><td>{{ c.slug }}</td><td>{{ c.product_count }}</td>
+    <td>
+      <a href="{% url 'dashboard:category_edit' c.pk %}">Edit</a>
+      <form method="post" action="{% url 'dashboard:category_delete' c.pk %}" style="display:inline"
+            onsubmit="return confirm('Delete this category?')">
+        {% csrf_token %}<button>Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">No categories yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

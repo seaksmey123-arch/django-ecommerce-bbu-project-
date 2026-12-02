@@ -1,0 +1,14 @@
+body { margin: 0; display: flex; font-family: "Segoe UI", Arial, sans-serif; background: #f3f6f1; color: #1f2a1f; }
+.sidebar { width: 220px; min-height: 100vh; background: #5f7d5f; padding: 20px; box-sizing: border-box; }
+.sidebar h2 { color: #fff; margin-top: 0; }
+.sidebar a { display: block; color: #e6efe3; padding: 10px 0; text-decoration: none; }
+.sidebar a:hover { color: #fff; }
+.content { flex: 1; padding: 30px; min-width: 0; }
+.cards { display: flex; gap: 16px; margin-bottom: 30px; flex-wrap: wrap; }
+.card { background: #fff; padding: 20px; border-radius: 10px; flex: 1; min-width: 140px; border: 1px solid #e2e8df; }
+.card span { display: block; color: #66736a; }
+.card b { font-size: 28px; color: #496349; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8df; }
+th, td { padding: 10px; border-bottom: 1px solid #e2e8df; text-align: left; }
+.btn { background: #5f7d5f; color: #fff; padding: 8px 14px; border: 0; border-radius: 6px; text-decoration: none; font-size: 14px; cursor: pointer; }
+.msg { background: #e6efe3; color: #496349; padding: 10px; border-radius: 6px; margin-bottom: 15px; }

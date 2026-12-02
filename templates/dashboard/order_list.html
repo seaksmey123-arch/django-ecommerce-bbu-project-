@@ -1,0 +1,25 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+<h1>Orders</h1>
+<table>
+  <tr><th>Order</th><th>Customer</th><th>Phone</th><th>Payment</th><th>Total</th><th>Status</th></tr>
+  {% for o in orders %}
+  <tr>
+    <td>#{{ o.id }}</td><td>{{ o.full_name }}</td><td>{{ o.phone }}</td>
+    <td>{{ o.get_payment_method_display }}</td><td>${{ o.total_cost }}</td>
+    <td>
+      <form method="post" action="{% url 'dashboard:order_status' o.pk %}">
+        {% csrf_token %}
+        <select name="status" onchange="this.form.submit()">
+          {% for value, label in statuses %}
+          <option value="{{ value }}" {% if o.status == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="6">No orders yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+<h1>{% if category %}Edit{% else %}Add{% endif %} category</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn">Save category</button>
+  <a href="{% url 'dashboard:category_list' %}">Cancel</a>
+</form>
+<script>
+  var name = document.getElementById("id_name");
+  var slug = document.getElementById("id_slug");
+  var touched = slug.value !== "";
+  slug.addEventListener("input", function () { touched = true; });
+  name.addEventListener("input", function () {
+    if (!touched) {
+      slug.value = name.value.toLowerCase().trim()
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    }
+  });
+</script>
+{% endblock %}

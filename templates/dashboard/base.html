@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>Glow &amp; Green</h2>
+    <a href="{% url 'dashboard:home' %}">Dashboard</a>
+    <a href="{% url 'dashboard:product_list' %}">Products</a>
+    <a href="{% url 'dashboard:category_list' %}">Categories</a>
+    <a href="{% url 'dashboard:order_list' %}">Orders</a>
+    <a href="{% url 'store:product_list' %}">View store</a>
+    <a href="/django-admin/">Django admin</a>
+  </aside>
+  <main class="content">
+    {% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

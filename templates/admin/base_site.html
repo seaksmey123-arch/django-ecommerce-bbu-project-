@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ title }} | Glow & Green Admin{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">Glow &amp; Green Administration</a></h1>
+{% endblock %}
+
+{% block extrastyle %}
+<style>
+  :root {
+    --primary: #2e6f40;
+    --secondary: #1e4d2b;
+    --accent: #a3e635;
+    --header-bg: #2e6f40;
+    --header-color: #ffffff;
+    --link-fg: #2e6f40;
+    --button-bg: #2e6f40;
+    --button-hover-bg: #1e4d2b;
+    --default-button-bg: #1e4d2b;
+    --default-button-hover-bg: #14361e;
+    --body-fg: #333333;
+    --body-bg: #d4e4e592;
+    --darkened-bg: #f8fafc;
+    --body-quiet-color:#0a0a0a;
+    --body-loud-color:#0b0c0b;
+  }
+</style>
+{% endblock %}
